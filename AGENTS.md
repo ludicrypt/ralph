@@ -74,7 +74,23 @@ The `.devcontainer/` directory provides an isolated environment with all 6 CLIs 
 **API keys:** Set these environment variables on your host before starting:
 - `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `GITHUB_TOKEN`
 
-**Network firewall:** Only allows connections to required API endpoints (Anthropic, OpenAI, Google, GitHub, Sourcegraph, npm registry).
+**Network firewall:** Only allows connections to required API endpoints (Anthropic, OpenAI, Google, GitHub, Sourcegraph, npm registry, PyPI).
+
+## PAL MCP Server
+
+The dev container includes [pal-mcp-server](https://github.com/BeehiveInnovations/pal-mcp-server) configured for all 6 CLIs. PAL provides multi-model consensus, deep thinking, debugging, code review, and planning tools.
+
+**Configuration locations:**
+- Claude Code: `~/.claude/settings.json`
+- Codex: `~/.codex/config.toml`
+- Gemini CLI: `~/.gemini/settings.json`
+- Copilot: `~/.copilot/mcp-config.json`
+- OpenCode: `~/.config/opencode/config.json`
+- Amp: `~/.config/amp/mcp-servers.json`
+
+**Project-level config:** `.mcp.json` at repository root (for CLIs that support it)
+
+**Disabled tools:** analyze, refactor, testgen, secaudit, docgen, tracer (to avoid conflicts with CLI built-in capabilities)
 
 ## Patterns
 

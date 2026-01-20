@@ -66,6 +66,20 @@ RUN npm install -g opencode-ai
 # Amp (Sourcegraph)
 RUN npm install -g @sourcegraph/amp
 
+# Install uv for Python package management (needed for pal-mcp-server)
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+# Install uv for node user
+USER node
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+USER root
+ENV PATH="/home/node/.local/bin:$PATH"
+
+# Copy MCP setup script
+COPY .devcontainer/setup-mcp.sh /usr/local/bin/setup-mcp.sh
+RUN chmod +x /usr/local/bin/setup-mcp.sh
+
 # Copy firewall initialization script
 COPY .devcontainer/init-firewall.sh /usr/local/bin/init-firewall.sh
 RUN chmod +x /usr/local/bin/init-firewall.sh

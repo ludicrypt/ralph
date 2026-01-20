@@ -35,6 +35,11 @@ ALLOWED_DOMAINS=(
     "registry.npmjs.org"
     "npmjs.org"
 
+    # Python packages (for pal-mcp-server via uvx)
+    "pypi.org"
+    "files.pythonhosted.org"
+    "astral.sh"
+
     # DNS
     "dns.google"
 )

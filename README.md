@@ -59,7 +59,9 @@ devcontainer exec --workspace-folder . ./ralph.sh --cli codex 5
   - `GOOGLE_API_KEY` (for Gemini)
   - `GITHUB_TOKEN` (for Copilot)
 
-The container includes network firewall rules that only allow connections to required API endpoints.
+The container includes:
+- Network firewall rules that only allow connections to required API endpoints
+- [PAL MCP Server](https://github.com/BeehiveInnovations/pal-mcp-server) pre-configured for all 6 CLIs (provides multi-model consensus, deep thinking, debugging, code review, and planning tools)
 
 ### Option 2: Copy to your project
 
