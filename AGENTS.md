@@ -23,6 +23,12 @@ cd flowchart && npm run build
 
 # Run with CLI via environment variable
 RALPH_CLI=amp ./ralph.sh 10
+
+# Dev Container commands
+devcontainer build --workspace-folder .
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . ./ralph.sh 10
+devcontainer exec --workspace-folder . ./ralph.sh --cli codex 5
 ```
 
 ## Key Files
@@ -32,6 +38,7 @@ RALPH_CLI=amp ./ralph.sh 10
 - `cli-config.json` - CLI configuration (commands, flags, defaults)
 - `prd.json.example` - Example PRD format
 - `flowchart/` - Interactive React Flow diagram explaining how Ralph works
+- `.devcontainer/` - Dev container configuration with all 6 CLIs pre-installed
 
 ## CLI Support
 
@@ -57,6 +64,17 @@ cd flowchart
 npm install
 npm run dev
 ```
+
+## Dev Container
+
+The `.devcontainer/` directory provides an isolated environment with all 6 CLIs pre-installed and network sandboxing enabled.
+
+**Included CLIs:** Claude Code, Codex, Gemini, Copilot, OpenCode, Amp
+
+**API keys:** Set these environment variables on your host before starting:
+- `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `GITHUB_TOKEN`
+
+**Network firewall:** Only allows connections to required API endpoints (Anthropic, OpenAI, Google, GitHub, Sourcegraph, npm registry).
 
 ## Patterns
 

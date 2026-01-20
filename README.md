@@ -35,7 +35,33 @@ Ralph supports multiple agentic coding CLIs:
 
 ## Setup
 
-### Option 1: Copy to your project
+### Option 1: Dev Container (Recommended)
+
+Run Ralph in an isolated container with all 6 CLIs pre-installed and network sandboxing:
+
+```bash
+# Build and start the dev container
+devcontainer up --workspace-folder .
+
+# Run Ralph inside the container
+devcontainer exec --workspace-folder . ./ralph.sh 10
+
+# Run with a specific CLI
+devcontainer exec --workspace-folder . ./ralph.sh --cli codex 5
+```
+
+**Prerequisites:**
+- Docker installed and running
+- [Dev Container CLI](https://github.com/devcontainers/cli): `npm install -g @devcontainers/cli`
+- API keys set as environment variables on your host:
+  - `ANTHROPIC_API_KEY` (for Claude Code)
+  - `OPENAI_API_KEY` (for Codex)
+  - `GOOGLE_API_KEY` (for Gemini)
+  - `GITHUB_TOKEN` (for Copilot)
+
+The container includes network firewall rules that only allow connections to required API endpoints.
+
+### Option 2: Copy to your project
 
 Copy the ralph files into your project:
 
@@ -129,6 +155,7 @@ Ralph will:
 | `skills/prd/` | Skill for generating PRDs |
 | `skills/ralph/` | Skill for converting PRDs to JSON |
 | `flowchart/` | Interactive visualization of how Ralph works |
+| `.devcontainer/` | Dev container with all 6 CLIs and network sandboxing |
 
 ## Flowchart
 
