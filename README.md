@@ -2,15 +2,34 @@
 
 ![Ralph](ralph.webp)
 
-Ralph is an autonomous AI agent loop that runs [Amp](https://ampcode.com) repeatedly until all PRD items are complete. Each iteration is a fresh Amp instance with clean context. Memory persists via git history, `progress.txt`, and `prd.json`.
+Ralph is an autonomous AI agent loop that runs agentic coding CLIs repeatedly until all PRD items are complete. Each iteration is a fresh CLI instance with clean context. Memory persists via git history, `progress.txt`, and `prd.json`.
 
 Based on [Geoffrey Huntley's Ralph pattern](https://ghuntley.com/ralph/).
 
 [Read my in-depth article on how I use Ralph](https://x.com/ryancarson/status/2008548371712135632)
 
+## Supported CLIs
+
+Ralph supports multiple agentic coding CLIs:
+
+| CLI | Command | Description |
+|-----|---------|-------------|
+| **Claude Code** (default) | `claude` | Anthropic's Claude Code CLI |
+| **OpenAI Codex** | `codex` | OpenAI's Codex CLI |
+| **Google Gemini** | `gemini` | Google's Gemini CLI |
+| **GitHub Copilot** | `copilot` | GitHub Copilot CLI |
+| **OpenCode** | `opencode` | OpenCode CLI |
+| **Amp** | `amp` | Amp CLI (legacy) |
+
 ## Prerequisites
 
-- [Amp CLI](https://ampcode.com) installed and authenticated
+- At least one supported CLI installed and authenticated:
+  - [Claude Code](https://claude.ai/code) - `npm install -g @anthropic-ai/claude-code`
+  - [OpenAI Codex CLI](https://github.com/openai/codex) - `npm install -g @openai/codex`
+  - [Google Gemini CLI](https://github.com/google/gemini-cli) - `npm install -g @anthropic-ai/gemini-cli`
+  - [GitHub Copilot CLI](https://github.com/github/copilot-cli) - `gh extension install github/gh-copilot`
+  - [OpenCode](https://github.com/opencode-ai/opencode) - See their docs
+  - [Amp CLI](https://ampcode.com) - See their docs
 - `jq` installed (`brew install jq` on macOS)
 - A git repository for your project
 
@@ -74,10 +93,18 @@ This creates `prd.json` with user stories structured for autonomous execution.
 ### 3. Run Ralph
 
 ```bash
+# Run with default CLI (Claude Code)
 ./scripts/ralph/ralph.sh [max_iterations]
+
+# Run with a specific CLI
+./scripts/ralph/ralph.sh --cli codex 10
+./scripts/ralph/ralph.sh --cli gemini 5
+
+# Run with CLI set via environment variable
+RALPH_CLI=amp ./scripts/ralph/ralph.sh 10
 ```
 
-Default is 10 iterations.
+Default is 10 iterations and Claude Code CLI.
 
 Ralph will:
 1. Create a feature branch (from PRD `branchName`)
@@ -93,8 +120,9 @@ Ralph will:
 
 | File | Purpose |
 |------|---------|
-| `ralph.sh` | The bash loop that spawns fresh Amp instances |
-| `prompt.md` | Instructions given to each Amp instance |
+| `ralph.sh` | The bash loop that spawns fresh CLI instances |
+| `prompt.md` | Instructions given to each CLI instance |
+| `cli-config.json` | CLI configuration (commands, flags, defaults) |
 | `prd.json` | User stories with `passes` status (the task list) |
 | `prd.json.example` | Example PRD format for reference |
 | `progress.txt` | Append-only learnings for future iterations |
@@ -116,11 +144,62 @@ npm install
 npm run dev
 ```
 
+## CLI Configuration
+
+### Selecting a CLI
+
+CLI selection follows this priority order:
+1. `--cli` argument: `./ralph.sh --cli codex 10`
+2. `RALPH_CLI` environment variable: `RALPH_CLI=gemini ./ralph.sh`
+3. Config file default: `"default": "claude"` in `cli-config.json`
+4. Hardcoded fallback: `claude`
+
+### Customizing CLI Configuration
+
+Edit `cli-config.json` to customize CLI commands and flags:
+
+```json
+{
+  "default": "claude",
+  "clis": {
+    "claude": {
+      "command": "claude",
+      "auto_approve_flags": "--dangerously-skip-permissions",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    }
+  }
+}
+```
+
+Each CLI entry has:
+- `command`: The CLI executable name
+- `auto_approve_flags`: Flags to enable autonomous operation
+- `pipe_flag`: Flag(s) to accept prompt via stdin
+- `stdin_support`: Whether the CLI supports stdin input
+
+### Adding a New CLI
+
+To add support for a new CLI, add an entry to `cli-config.json`:
+
+```json
+{
+  "clis": {
+    "my-cli": {
+      "command": "my-cli",
+      "auto_approve_flags": "--auto-approve",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    }
+  }
+}
+```
+
 ## Critical Concepts
 
 ### Each Iteration = Fresh Context
 
-Each iteration spawns a **new Amp instance** with clean context. The only memory between iterations is:
+Each iteration spawns a **new CLI instance** with clean context. The only memory between iterations is:
 - Git history (commits from previous iterations)
 - `progress.txt` (learnings and context)
 - `prd.json` (which stories are done)
@@ -142,7 +221,7 @@ Too big (split these):
 
 ### AGENTS.md Updates Are Critical
 
-After each iteration, Ralph updates the relevant `AGENTS.md` files with learnings. This is key because Amp automatically reads these files, so future iterations (and future human developers) benefit from discovered patterns, gotchas, and conventions.
+After each iteration, Ralph updates the relevant `AGENTS.md` files with learnings. This is key because many coding CLIs automatically read these files, so future iterations (and future human developers) benefit from discovered patterns, gotchas, and conventions.
 
 Examples of what to add to AGENTS.md:
 - Patterns discovered ("this codebase uses X for Y")
@@ -158,7 +237,7 @@ Ralph only works if there are feedback loops:
 
 ### Browser Verification for UI Stories
 
-Frontend stories must include "Verify in browser using dev-browser skill" in acceptance criteria. Ralph will use the dev-browser skill to navigate to the page, interact with the UI, and confirm changes work.
+Frontend stories must include browser verification in acceptance criteria. Ralph will use available browser automation tools (e.g., dev-browser skill, puppeteer) to navigate to the page, interact with the UI, and confirm changes work.
 
 ### Stop Condition
 
@@ -193,4 +272,8 @@ Ralph automatically archives previous runs when you start a new feature (differe
 ## References
 
 - [Geoffrey Huntley's Ralph article](https://ghuntley.com/ralph/)
+- [Claude Code](https://claude.ai/code)
+- [OpenAI Codex CLI](https://github.com/openai/codex)
+- [Google Gemini CLI](https://github.com/google/gemini-cli)
+- [GitHub Copilot CLI](https://github.com/github/gh-copilot)
 - [Amp documentation](https://ampcode.com/manual)

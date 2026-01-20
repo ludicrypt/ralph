@@ -1,0 +1,41 @@
+{
+  "default": "claude",
+  "clis": {
+    "claude": {
+      "command": "claude",
+      "auto_approve_flags": "--dangerously-skip-permissions",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    },
+    "codex": {
+      "command": "codex",
+      "auto_approve_flags": "--dangerously-bypass-approvals-and-sandbox",
+      "pipe_flag": "exec -",
+      "stdin_support": true
+    },
+    "gemini": {
+      "command": "gemini",
+      "auto_approve_flags": "--yolo",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    },
+    "copilot": {
+      "command": "copilot",
+      "auto_approve_flags": "--allow-all-tools",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    },
+    "opencode": {
+      "command": "opencode",
+      "auto_approve_flags": "",
+      "pipe_flag": "-p",
+      "stdin_support": true
+    },
+    "amp": {
+      "command": "amp",
+      "auto_approve_flags": "--dangerously-allow-all",
+      "pipe_flag": "",
+      "stdin_support": true
+    }
+  }
+}
